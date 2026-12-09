@@ -109,6 +109,6 @@ def button(name, label, w):
 <rect width="{w}" height="34" rx="8" fill="#150B2E" stroke="{VIOLET}"/>
 <text x="{w/2-8}" y="22" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13.5" fill="{WHITE}">{label}</text>
 <text x="{w/2+len(label)*4.2+7}" y="22" text-anchor="middle" font-family="{F}" font-size="13" fill="{MAGENTA}">↗</text></svg>''')
-button("btn-portfolio.svg", "Portfolio", 118)
-button("btn-linkedin.svg", "LinkedIn", 114)
-button("btn-email.svg", "Email", 86)
+button("btn-portfolio-v2.svg", "Portfolio", 112)
+button("btn-linkedin-v2.svg", "LinkedIn", 108)
+button("btn-email-v2.svg", "Email", 82)
