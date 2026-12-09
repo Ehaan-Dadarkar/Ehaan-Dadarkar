@@ -5,7 +5,7 @@
 
 I build AI agents, automation and web apps — from idea to shipped product. Currently levelling up computer vision and real-time ML.
 
-<a href="https://ehaan.is-a.dev"><img src="./assets/btn-portfolio.svg" height="40" alt="Portfolio" /></a> <a href="https://www.linkedin.com/in/ehaan-dadarkar-1694a8351/"><img src="./assets/btn-linkedin.svg" height="40" alt="LinkedIn" /></a> <a href="mailto:dadarkarehaan@gmail.com"><img src="./assets/btn-email.svg" height="40" alt="Email" /></a>
+<a href="https://ehaan.is-a.dev"><img src="./assets/btn-portfolio.svg" height="38" alt="Portfolio" /></a> <a href="https://www.linkedin.com/in/ehaan-dadarkar-1694a8351/"><img src="./assets/btn-linkedin.svg" height="38" alt="LinkedIn" /></a> <a href="mailto:dadarkarehaan@gmail.com"><img src="./assets/btn-email.svg" height="38" alt="Email" /></a>
 
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/marquee-mobile.svg" />
@@ -19,22 +19,10 @@ I build AI agents, automation and web apps — from idea to shipped product. Cur
 
 **SELECTED WORK**
 
-<a href="https://mentorai-prod.vercel.app/"><picture>
-  <source media="(max-width: 600px)" srcset="./assets/work-01-mobile.svg" />
-  <img src="./assets/work-01-desktop.svg" width="100%" alt="MentorAI" />
-</picture></a>
-<a href="https://github.com/Ehaan-Dadarkar/Text2Dataset"><picture>
-  <source media="(max-width: 600px)" srcset="./assets/work-02-mobile.svg" />
-  <img src="./assets/work-02-desktop.svg" width="100%" alt="Text2Dataset" />
-</picture></a>
-<a href="https://resqnet-ehaan-dadarkars-projects.vercel.app"><picture>
-  <source media="(max-width: 600px)" srcset="./assets/work-03-mobile.svg" />
-  <img src="./assets/work-03-desktop.svg" width="100%" alt="ResQNet" />
-</picture></a>
-<a href="https://veriface-prod.vercel.app/"><picture>
-  <source media="(max-width: 600px)" srcset="./assets/work-04-mobile.svg" />
-  <img src="./assets/work-04-desktop.svg" width="100%" alt="VeriFace" />
-</picture></a>
+<a href="https://mentorai-prod.vercel.app/"><img src="./assets/work-01-desktop.svg" width="100%" alt="MentorAI" /></a>
+<a href="https://github.com/Ehaan-Dadarkar/Text2Dataset"><img src="./assets/work-02-desktop.svg" width="100%" alt="Text2Dataset" /></a>
+<a href="https://resqnet-ehaan-dadarkars-projects.vercel.app"><img src="./assets/work-03-desktop.svg" width="100%" alt="ResQNet" /></a>
+<a href="https://veriface-prod.vercel.app/"><img src="./assets/work-04-desktop.svg" width="100%" alt="VeriFace" /></a>
 
 **STACK**
 

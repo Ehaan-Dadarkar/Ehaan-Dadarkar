@@ -103,14 +103,12 @@ stack("stack-desktop.svg", 896, 5)
 stack("stack-mobile.svg", 420, 2)
 print("done")
 
-# Link buttons (design system: sharp 4px corners, no pills; primary violet gradient)
-def button(name, label, w, primary=False):
-    fill = 'url(#bg)' if primary else SURFACE
-    stroke = BRIGHT if primary else VIOLET
-    write(name, f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="40" viewBox="0 0 {w} 40" role="img" aria-label="{label}">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{VIOLET}"/><stop offset="1" stop-color="{BRIGHT}"/></linearGradient></defs>
-<rect width="{w}" height="40" rx="4" fill="{fill}" stroke="{stroke}"/>
-<text x="{w/2}" y="25" text-anchor="middle" font-family="{F}" font-size="13" font-weight="700" letter-spacing="1.5" fill="{WHITE}">{label} ↗</text></svg>''')
-button("btn-portfolio.svg", "PORTFOLIO", 150, primary=True)
-button("btn-linkedin.svg", "LINKEDIN", 140)
-button("btn-email.svg", "EMAIL", 110)
+# Link buttons (reference: mono sentence case, plum fill, violet border, magenta arrow)
+def button(name, label, w):
+    write(name, f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="38" viewBox="0 0 {w} 38" role="img" aria-label="{label}">
+<rect width="{w}" height="38" rx="9" fill="#150B2E" stroke="{VIOLET}"/>
+<text x="{w/2-8}" y="24" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="{WHITE}">{label}</text>
+<text x="{w/2+len(label)*4.6+8}" y="24" text-anchor="middle" font-family="{F}" font-size="14" fill="{MAGENTA}">↗</text></svg>''')
+button("btn-portfolio.svg", "Portfolio", 132)
+button("btn-linkedin.svg", "LinkedIn", 128)
+button("btn-email.svg", "Email", 96)
