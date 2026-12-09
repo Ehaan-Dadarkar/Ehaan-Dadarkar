@@ -67,22 +67,20 @@ projects = [
     ("03", "ResQNet", "Multi-agent disaster response system — demo.", LIME),
     ("04", "VeriFace", "Browser-based face-recognition attendance.", BRIGHT),
 ]
-def work(name, W, H, title, desc, mobile=False):
-    rows = []
-    rh = H // 4
-    for i, (num, pname, pdesc, accent) in enumerate(projects):
-        y = i * rh
-        rows.append(f'''<line x1="0" y1="{y}" x2="{W}" y2="{y}" stroke="{BORDER}"/>
-<rect x="2" y="{y+rh*0.28}" width="4" height="{rh*0.44}" rx="2" fill="{accent}"/>
-<text x="24" y="{y+rh*0.62}" font-family="{F}" font-size="{30 if mobile else 36}" font-weight="700" fill="{accent}">{num}</text>
-<text x="{86 if mobile else 110}" y="{y+rh*0.48}" font-family="{F}" font-size="{title}" font-weight="700" fill="{WHITE}">{pname}</text>
-<text x="{86 if mobile else 110}" y="{y+rh*0.74}" font-family="{F}" font-size="{desc}" fill="{MUTED}">{pdesc.replace("Intelligent document","Document") if mobile else pdesc}</text>
-<circle cx="{W-34}" cy="{y+rh/2}" r="19" fill="none" stroke="{accent}"/><text x="{W-34}" y="{y+rh/2+5}" text-anchor="middle" font-family="{F}" font-size="15" fill="{WHITE}">↗</text>''')
-    write(name, f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Selected work">
-<rect width="{W}" height="{H}" fill="{BG}"/>{"".join(rows)}
-<line x1="0" y1="{H-1}" x2="{W}" y2="{H-1}" stroke="{BORDER}"/></svg>''')
-work("work-desktop.svg", 896, 440, 40, 17)
-work("work-mobile.svg", 420, 440, 30, 13.5, mobile=True)
+def work(suffix, W, title, desc, mobile=False):
+    rh = 110
+    for num, pname, pdesc, accent in projects:
+        row = f'''<line x1="0" y1="0" x2="{W}" y2="0" stroke="{BORDER}"/>
+<rect x="2" y="{rh*0.28}" width="4" height="{rh*0.44}" rx="2" fill="{accent}"/>
+<text x="24" y="{rh*0.62}" font-family="{F}" font-size="{30 if mobile else 36}" font-weight="700" fill="{accent}">{num}</text>
+<text x="{86 if mobile else 110}" y="{rh*0.48}" font-family="{F}" font-size="{title}" font-weight="700" fill="{WHITE}">{pname}</text>
+<text x="{86 if mobile else 110}" y="{rh*0.74}" font-family="{F}" font-size="{desc}" fill="{MUTED}">{pdesc.replace("Intelligent document","Document") if mobile else pdesc}</text>
+<circle cx="{W-34}" cy="{rh/2}" r="19" fill="none" stroke="{accent}"/><text x="{W-34}" y="{rh/2+5}" text-anchor="middle" font-family="{F}" font-size="15" fill="{WHITE}">↗</text>'''
+        write(f"work-{num}-{suffix}.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{rh}" viewBox="0 0 {W} {rh}" role="img" aria-label="{pname}">
+<rect width="{W}" height="{rh}" fill="{BG}"/>{row}
+<line x1="0" y1="{rh-1}" x2="{W}" y2="{rh-1}" stroke="{BORDER}"/></svg>''')
+work("desktop", 896, 40, 17)
+work("mobile", 420, 30, 13.5, mobile=True)
 
 # Stack chips with logos extracted from the Stitch file (logos.json)
 logos = json.load(open(os.path.join(HERE, "logos.json")))

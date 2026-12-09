@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="110" viewBox="0 0 420 110" role="img" aria-label="VeriFace">
+<rect width="420" height="110" fill="#0B0714"/><line x1="0" y1="0" x2="420" y2="0" stroke="#2E1A52"/>
+<rect x="2" y="30.800000000000004" width="4" height="48.4" rx="2" fill="#A855F7"/>
+<text x="24" y="68.2" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#A855F7">04</text>
+<text x="86" y="52.8" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#F5F3FF">VeriFace</text>
+<text x="86" y="81.4" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13.5" fill="#A79FC4">Browser-based face-recognition attendance.</text>
+<circle cx="386" cy="55.0" r="19" fill="none" stroke="#A855F7"/><text x="386" y="60.0" text-anchor="middle" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#F5F3FF">↗</text>
+<line x1="0" y1="109" x2="420" y2="109" stroke="#2E1A52"/></svg>
