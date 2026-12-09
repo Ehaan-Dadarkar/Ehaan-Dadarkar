@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="252" viewBox="0 0 440 252" role="img" aria-label="Open source: 5 merged pull requests into SurfSense">
+<rect width="440" height="252" rx="10" fill="#A3E635"/>
+<text x="28" y="44" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="800" letter-spacing="3" fill="#0B0714">OPEN SOURCE</text>
+<text x="398" y="46" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#0B0714">◆</text>
+<text x="26" y="128" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="76" font-weight="800" fill="#0B0714">5</text>
+<text x="28" y="162" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="21" font-weight="800" fill="#0B0714">merged PRs into SurfSense</text>
+<text x="28" y="188" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#0B0714">Reviewed and shipped upstream</text>
+<line x1="28" y1="212" x2="412" y2="212" stroke="#0B0714" stroke-opacity="0.35"/>
+<text x="28" y="236" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" fill="#0B0714" text-decoration="underline">MODSetter/SurfSense ↗</text>
+<text x="412" y="236" text-anchor="end" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" fill="#0B0714">Upstream Merged</text>
+</svg>
