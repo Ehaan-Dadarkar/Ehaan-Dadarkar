@@ -75,7 +75,7 @@ def work(suffix, W, title, desc, mobile=False):
 <text x="24" y="{rh*0.62}" font-family="{F}" font-size="{30 if mobile else 36}" font-weight="700" fill="{accent}">{num}</text>
 <text x="{86 if mobile else 110}" y="{rh*0.48}" font-family="{F}" font-size="{title}" font-weight="700" fill="{WHITE}">{pname}</text>
 <text x="{86 if mobile else 110}" y="{rh*0.74}" font-family="{F}" font-size="{desc}" fill="{MUTED}">{pdesc.replace("Intelligent document","Document") if mobile else pdesc}</text>
-<circle cx="{W-34}" cy="{rh/2}" r="19" fill="none" stroke="{accent}"/><text x="{W-34}" y="{rh/2+5}" text-anchor="middle" font-family="{F}" font-size="15" fill="{WHITE}">↗</text>'''
+<circle cx="{W-34}" cy="{rh/2}" r="19" fill="none" stroke="{accent}"/><text x="{W-34}" y="{rh/2+5}" text-anchor="middle" font-family="{F}" font-size="13.5" fill="{WHITE}">↗</text>'''
         write(f"work-{num}-{suffix}.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{rh}" viewBox="0 0 {W} {rh}" role="img" aria-label="{pname}">
 <rect width="{W}" height="{rh}" fill="{BG}"/>{row}
 <line x1="0" y1="{rh-1}" x2="{W}" y2="{rh-1}" stroke="{BORDER}"/></svg>''')
@@ -105,10 +105,10 @@ print("done")
 
 # Link buttons (reference: mono sentence case, plum fill, violet border, magenta arrow)
 def button(name, label, w):
-    write(name, f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="38" viewBox="0 0 {w} 38" role="img" aria-label="{label}">
-<rect width="{w}" height="38" rx="9" fill="#150B2E" stroke="{VIOLET}"/>
-<text x="{w/2-8}" y="24" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15" fill="{WHITE}">{label}</text>
-<text x="{w/2+len(label)*4.6+8}" y="24" text-anchor="middle" font-family="{F}" font-size="14" fill="{MAGENTA}">↗</text></svg>''')
-button("btn-portfolio.svg", "Portfolio", 132)
-button("btn-linkedin.svg", "LinkedIn", 128)
-button("btn-email.svg", "Email", 96)
+    write(name, f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="34" viewBox="0 0 {w} 34" role="img" aria-label="{label}">
+<rect width="{w}" height="34" rx="8" fill="#150B2E" stroke="{VIOLET}"/>
+<text x="{w/2-8}" y="22" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13.5" fill="{WHITE}">{label}</text>
+<text x="{w/2+len(label)*4.2+7}" y="22" text-anchor="middle" font-family="{F}" font-size="13" fill="{MAGENTA}">↗</text></svg>''')
+button("btn-portfolio.svg", "Portfolio", 118)
+button("btn-linkedin.svg", "LinkedIn", 114)
+button("btn-email.svg", "Email", 86)

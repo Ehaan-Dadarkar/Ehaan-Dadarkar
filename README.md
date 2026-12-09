@@ -5,7 +5,7 @@
 
 I build AI agents, automation and web apps — from idea to shipped product. Currently levelling up computer vision and real-time ML.
 
-<a href="https://ehaan.is-a.dev"><img src="./assets/btn-portfolio.svg" height="38" alt="Portfolio" /></a> <a href="https://www.linkedin.com/in/ehaan-dadarkar-1694a8351/"><img src="./assets/btn-linkedin.svg" height="38" alt="LinkedIn" /></a> <a href="mailto:dadarkarehaan@gmail.com"><img src="./assets/btn-email.svg" height="38" alt="Email" /></a>
+&nbsp;&nbsp;<a href="https://ehaan.is-a.dev"><img src="./assets/btn-portfolio.svg" height="34" alt="Portfolio" /></a>&nbsp;&nbsp;&nbsp;<a href="https://www.linkedin.com/in/ehaan-dadarkar-1694a8351/"><img src="./assets/btn-linkedin.svg" height="34" alt="LinkedIn" /></a>&nbsp;&nbsp;&nbsp;<a href="mailto:dadarkarehaan@gmail.com"><img src="./assets/btn-email.svg" height="34" alt="Email" /></a>
 
 <picture>
   <source media="(max-width: 600px)" srcset="./assets/marquee-mobile.svg" />
