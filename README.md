@@ -12,10 +12,10 @@ I build AI agents, automation and web apps — from idea to shipped product. Cur
   <img src="./assets/marquee.svg" width="100%" alt="AI agents, RAG systems, workflow automation, computer vision, full-stack apps" />
 </picture>
 
-<p>
-  <img src="./assets/activity.svg" width="440" alt="GitHub activity — contributions in the last 12 months" />
-  <a href="https://github.com/MODSetter/SurfSense"><img src="./assets/opensource.svg" width="440" alt="Open source — 5 merged pull requests into SurfSense" /></a>
-</p>
+<picture>
+  <source media="(max-width: 600px)" srcset="./assets/plates-mobile.svg" />
+  <img src="./assets/plates-desktop.svg" width="100%" alt="GitHub activity and open source — 5 merged pull requests into SurfSense" />
+</picture>
 
 **SELECTED WORK**
 

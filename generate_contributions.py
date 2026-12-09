@@ -53,6 +53,27 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, "w").write("\n".join(parts) + "\n")
     print(f"wrote {OUT}: {total} contributions, {len(weeks)} weeks")
+    combine()
+
+
+def _inner(path, prefix):
+    s = open(path).read()
+    s = s[s.index(">") + 1:s.rindex("</svg>")]
+    return s.replace('id="g"', f'id="{prefix}g"').replace("url(#g)", f"url(#{prefix}g)")
+
+def combine():
+    a = _inner(os.path.join(os.path.dirname(OUT), "activity.svg"), "a")
+    o = _inner(os.path.join(os.path.dirname(OUT), "opensource.svg"), "o")
+    d = os.path.dirname(OUT)
+    open(os.path.join(d, "plates-desktop.svg"), "w").write(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="896" height="252" viewBox="0 0 896 252" role="img" aria-label="GitHub activity and open source">'
+        f'<svg x="0" y="0" width="440" height="252" viewBox="0 0 440 252">{a}</svg>'
+        f'<svg x="456" y="0" width="440" height="252" viewBox="0 0 440 252">{o}</svg></svg>\n')
+    open(os.path.join(d, "plates-mobile.svg"), "w").write(
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="440" height="520" viewBox="0 0 440 520" role="img" aria-label="GitHub activity and open source">'
+        f'<svg x="0" y="0" width="440" height="252" viewBox="0 0 440 252">{a}</svg>'
+        f'<svg x="0" y="268" width="440" height="252" viewBox="0 0 440 252">{o}</svg></svg>\n')
+    print("wrote plates-desktop.svg, plates-mobile.svg")
 
 if __name__ == "__main__":
     main()
