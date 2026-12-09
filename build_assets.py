@@ -76,8 +76,8 @@ def work(suffix, W, title, desc, mobile=False):
 <text x="{86 if mobile else 110}" y="{rh*0.48}" font-family="{F}" font-size="{title}" font-weight="700" fill="{WHITE}">{pname}</text>
 <text x="{86 if mobile else 110}" y="{rh*0.74}" font-family="{F}" font-size="{desc}" fill="{MUTED}">{pdesc.replace("Intelligent document","Document") if mobile else pdesc}</text>
 <circle cx="{W-34}" cy="{rh/2}" r="19" fill="none" stroke="{accent}"/><text x="{W-34}" y="{rh/2+5}" text-anchor="middle" font-family="{F}" font-size="13.5" fill="{WHITE}">↗</text>'''
-        write(f"work-{num}-{suffix}.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{rh}" viewBox="0 0 {W} {rh}" role="img" aria-label="{pname}">
-<rect width="{W}" height="{rh}" fill="{BG}"/>{row}
+        write(f"work-{num}-{suffix}-v2.svg", f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{rh}" viewBox="0 0 {W} {rh}" role="img" aria-label="{pname}">
+<style>.row{{transition:fill .15s ease-out}}.row:hover{{fill:#1D1136}}</style><rect class="row" width="{W}" height="{rh}" fill="{BG}"/>{row}
 <line x1="0" y1="{rh-1}" x2="{W}" y2="{rh-1}" stroke="{BORDER}"/></svg>''')
 work("desktop", 896, 40, 17)
 work("mobile", 420, 30, 13.5, mobile=True)
@@ -106,9 +106,9 @@ print("done")
 # Link buttons (reference: mono sentence case, plum fill, violet border, magenta arrow)
 def button(name, label, w):
     write(name, f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="34" viewBox="0 0 {w} 34" role="img" aria-label="{label}">
-<rect width="{w}" height="34" rx="8" fill="#150B2E" stroke="{VIOLET}"/>
+<style>.btn{{transition:fill .15s ease-out,stroke .15s ease-out}}.btn:hover{{fill:#2A174D;stroke:#D946EF}}</style><rect class="btn" width="{w}" height="34" rx="8" fill="#150B2E" stroke="{VIOLET}"/>
 <text x="{w/2-8}" y="22" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="13.5" fill="{WHITE}">{label}</text>
 <text x="{w/2+len(label)*4.2+7}" y="22" text-anchor="middle" font-family="{F}" font-size="13" fill="{MAGENTA}">↗</text></svg>''')
-button("btn-portfolio-v2.svg", "Portfolio", 112)
-button("btn-linkedin-v2.svg", "LinkedIn", 108)
-button("btn-email-v2.svg", "Email", 82)
+button("btn-portfolio-v3.svg", "Portfolio", 112)
+button("btn-linkedin-v3.svg", "LinkedIn", 108)
+button("btn-email-v3.svg", "Email", 82)
