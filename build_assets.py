@@ -20,29 +20,63 @@ def write(name, doc):
 # ---------- ASCII field (the portfolio's generative ring art, as characters) ----------
 RAMP = " .:-=+*#%@"
 
-def ascii_field(doc, t, x0, y0, W, H, rings, size=10, lh=12, fade=None, seed=7):
-    rnd = random.Random(seed)
+# Soft per-ring tones from the portfolio palette: (light, dense) pairs for each theme.
+RING_TONES = {
+    "light": [("#E6C9B1", "#C99A74"), ("#C3D3EA", "#8EADD8"), ("#D3CFC4", "#9C998F")],
+    "dark":  [("#4A3526", "#9A6A47"), ("#2B3A50", "#5B82B8"), ("#35332D", "#6F6C63")],
+}
+
+
+def ascii_field(doc, t, x0, y0, W, H, rings, size=10, lh=12, fade=None, seed=7, frames=16, dur=9.6, tones=None):
+    """Draw the ring field as `frames` frames that crossfade in a loop. Each ring carries a pattern of
+    dense and light arcs that turns counter-clockwise, and each ring has its own soft tone.
+    Uses CSS keyframes inside the SVG (no JS), and holds still on frame 0 for prefers-reduced-motion."""
+    pal = RING_TONES["dark" if t is THEMES["dark"] else "light"]
+    tones = tones or list(range(len(rings)))
     cw = width("mono", "M", size)
     cols, rows = int(W / cw), int(H / lh)
-    lo, hi = [], []
-    for r in range(rows):
-        a, b = [], []
-        for c in range(cols):
-            px, py = x0 + c * cw, y0 + r * lh
-            v = 0.0
-            for (cx, cy, rad, wid) in rings:
-                d = math.hypot((px - cx) * 0.9, py - cy)
-                v = max(v, math.exp(-((d - rad) / wid) ** 2))
-            v += (rnd.random() - 0.5) * 0.22
-            if fade: v *= fade(px, py)
-            i = max(0, min(len(RAMP) - 1, int(v * len(RAMP))))
-            ch = RAMP[i] if v > 0.12 else " "
-            if i >= 7: a.append(" "); b.append(ch)
-            else: a.append(ch); b.append(" ")
-        lo.append("".join(a).rstrip()); hi.append("".join(b).rstrip())
-    for r in range(rows):
-        if lo[r].strip(): doc.text("mono", lo[r], x0, y0 + r * lh, size, t["ascii"])
-        if hi[r].strip(): doc.text("mono", hi[r], x0, y0 + r * lh, size, t["faint"], opacity="0.55")
+    base = random.Random(seed)
+    noise = [[(base.random() - 0.5) * 0.18 for _ in range(cols)] for _ in range(rows)]
+    lobes = [3, 4, 3, 5, 4]
+    for k in range(frames):
+        flick = random.Random(seed * 101 + k)
+        layers = {}  # (tone, dense) -> rows of chars
+        for r in range(rows):
+            for c in range(cols):
+                px, py = x0 + c * cw, y0 + r * lh
+                v, best = 0.0, 0
+                for i, (cx, cy, rad, wid) in enumerate(rings):
+                    dx, dy = (px - cx) * 0.9, py - cy
+                    d = math.hypot(dx, dy)
+                    m = lobes[i % len(lobes)]
+                    # y points down, so a growing offset turns the pattern counter-clockwise on screen.
+                    phi = 2 * math.pi * k / frames / m
+                    arc = 0.62 + 0.38 * math.cos(m * (math.atan2(dy, dx) + phi) + i * 1.3)
+                    vi = math.exp(-((d - rad) / wid) ** 2) * arc
+                    if vi > v: v, best = vi, i
+                v += noise[r][c] + (flick.random() - 0.5) * 0.08
+                if fade: v *= fade(px, py)
+                n = max(0, min(len(RAMP) - 1, int(v * len(RAMP))))
+                if v <= 0.12: continue
+                key = (tones[best] % len(pal), n >= 7)
+                layers.setdefault(key, [[" "] * cols for _ in range(rows)])[r][c] = RAMP[n]
+        doc.add(f'<g class="af af{k}">')
+        for (tone, dense), grid in sorted(layers.items()):
+            col = pal[tone][1 if dense else 0]
+            for r in range(rows):
+                line = "".join(grid[r]).rstrip()
+                if line.strip():
+                    doc.text("mono", line, x0, y0 + r * lh, size, col, opacity="0.75" if dense else None)
+        doc.add("</g>")
+    step = 100 / frames; xf = step * 0.7
+    delays = "".join(f".af{k}{{animation-delay:{-((frames - k) % frames) * dur / frames:.3f}s}}" for k in range(frames))
+    doc.defs.append(
+        "<style>"
+        f".af{{opacity:0;animation:afx {dur}s linear infinite}}"
+        f"@keyframes afx{{0%{{opacity:0}}{xf:.2f}%{{opacity:1}}{step:.2f}%{{opacity:1}}{step + xf:.2f}%{{opacity:0}}100%{{opacity:0}}}}"
+        f"{delays}"
+        "@media (prefers-reduced-motion:reduce){.af{animation:none}.af0{opacity:1}}"
+        "</style>")
 
 
 def smooth(a, b, x):
