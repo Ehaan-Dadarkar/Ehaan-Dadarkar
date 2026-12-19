@@ -21,7 +21,8 @@ class Doc:
     def add(self, s):
         self.body.append(s)
 
-    def text(self, font, text, x, y, size, fill, track=0.0, anchor="start", skew=0, opacity=None, extra=""):
+    def text(self, font, text, x, y, size, fill, track=0.0, anchor="start", skew=0, opacity=None, extra="", cls=None):
+        if cls: extra += f' class="{cls}"'
         f = _G[font]; s = size / f["upm"]
         w = width(font, text, size, track)
         if anchor == "end": x -= w
@@ -45,10 +46,17 @@ class Doc:
                 f'<title>{self.label}</title><defs>{glyphs}{"".join(self.defs)}</defs>' + "\n".join(self.body) + "</svg>\n")
 
 
-# Design tokens, taken from ehaan.is-a.dev
+# Design tokens: the portfolio's type, accents and pixel marks, on GitHub's own light and dark surfaces
+# so the cards sit flush with github.com in either theme.
 THEMES = {
-    "light": dict(paper="#F6F5F1", ink="#141410", muted="#6E6C64", faint="#9C998F", ascii="#D3CFC4",
-                  rule="#DDD9CF", accent="#C47A45", blue="#3B78C9", mark="#EBD5C1", chip="#EFEDE6"),
-    "dark":  dict(paper="#15140F", ink="#EEEBE3", muted="#9A978D", faint="#6F6C63", ascii="#35332D",
-                  rule="#2E2C26", accent="#D58B56", blue="#6A9FE3", mark="#4A3423", chip="#1D1C17"),
+    "light": dict(paper="#FFFFFF", ink="#1F2328", muted="#59636E", faint="#818B98", ascii="#D1D9E0",
+                  rule="#D1D9E0", accent="#C47A45", blue="#3B78C9", mark="#EBD5C1", chip="#F6F8FA"),
+    "dark":  dict(paper="#0D1117", ink="#F0F6FC", muted="#9198A1", faint="#656C76", ascii="#262C36",
+                  rule="#3D444D", accent="#D58B56", blue="#6A9FE3", mark="#4A3423", chip="#151B23"),
 }
+
+# Each image carries its own phone layout: elements tagged "d" show on wide screens, "m" on narrow ones.
+# The query reads the image's own rendered width, so it works wherever GitHub shows the image
+# (desktop, mobile web, the GitHub app), with no width queries in the README itself.
+BREAK = 600
+RESPONSIVE_CSS = f"<style>.m{{display:none}}@media (max-width:{BREAK}px){{.d{{display:none}}.m{{display:inline}}}}</style>"
